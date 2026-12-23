@@ -10,6 +10,7 @@
 - **Havolalar oddiy Markdown (`[Nom](/article/id)`).** Maqola nomi o'zgarsa ham havola buzilmaydi. Muharrir manzilni yashiradi.
 - **Bitta `$` formula emas.** Matnda narxlar ko'p uchraydi, formula uchun `$$` ishlatiladi.
 - **Qidiruv indeksi xotirada quriladi.** 2000 maqolada birinchi qidiruv taxminan 2 soniya, keyingilari 0,2 soniya.
+- **`npm run preview` saytdagi xavfsizlik qoidalarini qo'llaydi** (`web/public/_headers`). Shunda qoidaga zid narsa testlarda yiqiladi, saytda emas.
 
 ## Ma'lum cheklov
 

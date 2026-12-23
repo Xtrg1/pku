@@ -279,7 +279,7 @@ test('writing works without internet', async ({ page, context }) => {
   await page.goto('/settings')
   await expect(page.getByText('Ready. PKU opens on this device')).toBeVisible()
   await context.setOffline(true)
-  await newArticle(page, 'On a train', '$$E = mc^2$$')
+  await newArticle(page, 'On a train', '$$E = mc^2 \\Bigg( \\sum x \\Bigg)$$')
   await page.reload()
   await page.getByRole('radio', { name: 'Read' }).click()
   await expect(page.locator('.reading .katex')).toBeVisible()
@@ -289,7 +289,7 @@ test('an article page is accessible in both modes and fits the screen', async ({
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
-  await newArticle(page, 'A'.repeat(120), `# Long\n\n${'word'.repeat(60)}\n\n| a | b |\n|---|---|\n| ${'c'.repeat(200)} | d |\n\n- [ ] task\n\n\`\`\`\n${'code '.repeat(80)}\n\`\`\``)
+  await newArticle(page, 'A'.repeat(120), `# Long\n\n${'word'.repeat(60)}\n\n| a | b |\n|---|---|\n| ${'c'.repeat(200)} | d |\n\n- [ ] task\n\n$$\\Bigg(\\bigg(\\Big(\\sum x\\Big)\\bigg)\\Bigg)$$\n\n\`\`\`\n${'code '.repeat(80)}\n\`\`\``)
   for (const mode of ['Write', 'Read']) {
     await page.getByRole('radio', { name: mode }).click()
     expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => [v.id, v.nodes.map((n) => n.html)])).toEqual([])

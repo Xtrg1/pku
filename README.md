@@ -6,6 +6,8 @@ Shaxsiy bilimlar ilovasi. Asosiy nusxa qurilmangizda turadi, internetsiz ham ish
 
 > Yozuvlar faqat shu brauzerda va shu manzilda turadi. Boshqa brauzer yoki boshqa manzil ularni ko'rmaydi. Settings sahifasidan zaxira nusxani muntazam yuklab oling.
 
+**Doimiy manzil:** https://pku-2hj.pages.dev (`main` ga tushgan har o'zgarish Cloudflare Pages orqali o'zi chiqadi)
+
 ## Ishga tushirish
 
 Node.js 22 yoki yangiroq kerak.
