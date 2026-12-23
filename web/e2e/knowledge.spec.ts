@@ -4,6 +4,12 @@ import { expect, type Page, test } from '@playwright/test'
 
 const editor = (page: Page) => page.getByRole('textbox', { name: 'Content' })
 
+/** Replaces the text the way a person would. `fill` sets the selection behind the editor's back. */
+async function rewrite(page: Page, text: string) {
+  await editor(page).press('ControlOrMeta+a')
+  await page.keyboard.insertText(text)
+}
+
 /** Title and text of every article as it is in the database. */
 const stored = (page: Page) =>
   page.evaluate(
@@ -128,6 +134,7 @@ test('articles link both ways, and a missing one is shown as missing', async ({ 
   await expect(page).toHaveURL(target)
   await expect(details.getByRole('link', { name: 'Heat' })).toBeVisible()
   await page.getByRole('button', { name: 'Move to trash' }).click()
+  await expect(page).toHaveURL('/wiki')
   await page.goto('/')
   await page.getByRole('main').getByRole('link', { name: 'Heat' }).first().click()
   await expect(page.locator('.reading').getByTitle('This article is missing or in the trash')).toHaveText('Entropy')
@@ -167,8 +174,8 @@ for (const [choice, stays, goes] of [
       const fake = (run: () => void, delay?: number) => (delay === 500 ? held.push(run) && 0 : real(run, delay))
       Object.assign(window, { setTimeout: fake, release: () => held.splice(0).forEach((run) => run()) })
     })
-    await editor(page).fill('mine')
-    await editor(other).fill('theirs')
+    await rewrite(page, 'mine')
+    await rewrite(other, 'theirs')
     await expect.poll(() => stored(page)).toContainEqual(['Shared', 'theirs'])
     await page.evaluate(() => (window as unknown as { release: () => void }).release())
     const alert = page.getByRole('alert').filter({ hasText: 'changed in another tab' })
@@ -192,7 +199,7 @@ test('an earlier version can be compared and restored', async ({ page }) => {
   await page.getByRole('button', { name: 'Save a version now' }).click()
   await expect(page.getByRole('dialog').getByText('Saved by you')).toBeVisible()
   await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click()
-  await editor(page).fill('second draft')
+  await rewrite(page, 'second draft')
   await expect.poll(() => stored(page)).toContainEqual(['Versions', 'second draft'])
   await page.getByRole('button', { name: 'Version history' }).click()
   await expect(page.getByRole('dialog').locator('del')).toHaveText('first')
