@@ -7,6 +7,9 @@
 - **ESLint o'rniga oxlint.** `typescript-eslint` hali TypeScript 7 ni qo'llamaydi.
 - **Binafsha tanlangan va asosiy elementlar uchun, ko'k havolalar uchun.**
 - **Commissioner va Literata shriftlari** lotin va kirill yozuvini qo'llaydi va ilova bilan birga keladi.
+- **Havolalar oddiy Markdown (`[Nom](/article/id)`).** Maqola nomi o'zgarsa ham havola buzilmaydi. Muharrir manzilni yashiradi.
+- **Bitta `$` formula emas.** Matnda narxlar ko'p uchraydi, formula uchun `$$` ishlatiladi.
+- **Qidiruv indeksi xotirada quriladi.** 2000 maqolada birinchi qidiruv taxminan 2 soniya, keyingilari 0,2 soniya.
 
 ## Ma'lum cheklov
 

@@ -2,7 +2,9 @@
 
 Shaxsiy bilimlar ilovasi. Asosiy nusxa qurilmangizda turadi, internetsiz ham ishlaydi.
 
-**Holati:** 2-bosqich (poydevor) tayyor. Maqola va mavzular 3-bosqichda qo'shiladi.
+**Holati:** 3-bosqich (bilim yadrosi) tayyor: mavzular, maqolalar, qidiruv, versiyalar tarixi, savat va zaxira nusxa.
+
+> Yozuvlar faqat shu brauzerda va shu manzilda turadi. Boshqa brauzer yoki boshqa manzil ularni ko'rmaydi. Settings sahifasidan zaxira nusxani muntazam yuklab oling.
 
 ## Ishga tushirish
 

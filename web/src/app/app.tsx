@@ -11,10 +11,15 @@ const router = createBrowserRouter([
   {
     element: <AppShell />,
     errorElement: <RouteError />,
+    hydrateFallbackElement: <></>,
     children: [
       { path: '/', element: <CommandCenterPage />, handle: { title: strings.home.title } },
+      { path: '/wiki/:topicId?', lazy: () => import('@/features/wiki/wiki-page'), handle: { title: strings.wiki.title } },
+      { path: '/tag/:tagId', lazy: () => import('@/features/wiki/tag-page'), handle: { title: strings.article.tags } },
+      { path: '/article/:id', lazy: () => import('@/features/article/article-page') },
+      { path: '/trash', lazy: () => import('@/features/trash/trash-page'), handle: { title: strings.trash.title } },
       { path: '/settings', element: <SettingsPage />, handle: { title: strings.settings.title } },
-      { path: '*', element: <NotFound /> },
+      { path: '*', element: <NotFound />, handle: { title: strings.errors.notFound } },
     ],
   },
 ])

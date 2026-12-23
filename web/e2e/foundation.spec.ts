@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 test('shows the 15 disciplines and moves between pages', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1, name: 'Command Center' })).toBeVisible()
-  await expect(page.getByRole('main').getByRole('listitem')).toHaveCount(15)
+  await expect(page.getByRole('region', { name: 'Disciplines' }).getByRole('listitem')).toHaveCount(15)
   await page.getByRole('link', { name: 'Settings' }).click()
   await expect(page).toHaveURL('/settings')
   await expect(page).toHaveTitle('Settings | PKU')
@@ -37,7 +37,7 @@ test('opens, navigates and saves without internet', async ({ page, context }) =>
   await page.reload()
   await expect(page.getByRole('radio', { name: 'Small' })).toBeChecked()
   await page.getByRole('link', { name: /Command Center|Home/ }).click()
-  await expect(page.getByRole('main').getByRole('listitem')).toHaveCount(15)
+  await expect(page.getByRole('region', { name: 'Disciplines' }).getByRole('listitem')).toHaveCount(15)
 })
 
 test('an unknown address offers a way back', async ({ page }) => {
@@ -46,7 +46,7 @@ test('an unknown address offers a way back', async ({ page }) => {
   await expect(page).toHaveURL('/')
 })
 
-for (const path of ['/', '/settings', '/nowhere']) {
+for (const path of ['/', '/wiki', '/wiki/unsorted', '/trash', '/settings', '/nowhere']) {
   test(`${path} is accessible and does not scroll sideways`, async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(e.message))

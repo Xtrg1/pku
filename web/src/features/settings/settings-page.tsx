@@ -1,35 +1,17 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { type ReactNode, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router'
 import { formatBytes, protectStorage, readStorage, type StorageInfo } from '@/data/device'
 import { settings } from '@/data/repos/settings'
 import { strings } from '@/strings/en'
 import { Button } from '@/ui/button'
 import { Choice } from '@/ui/choice'
 import { Switch } from '@/ui/switch'
+import { BackupGroup } from './backup-group'
+import { Group, Row } from './rows'
 
 const t = strings.settings
 const sizes = (['small', 'medium', 'large'] as const).map((value) => ({ value, label: t.textSizes[value] }))
-
-function Group({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section aria-label={title} className="mt-10">
-      <h2 className="text-lg font-semibold">{title}</h2>
-      <div className="mt-3 divide-y divide-line rounded-lg bg-graphite px-5">{children}</div>
-    </section>
-  )
-}
-
-function Row({ title, detail, children }: { title: string; detail?: string; children?: ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4">
-      <div className="max-w-[56ch]">
-        <p>{title}</p>
-        {detail && <p className="text-sm text-muted">{detail}</p>}
-      </div>
-      {children}
-    </div>
-  )
-}
 
 /** True once the service worker controls the page and has stored the app's files. */
 function useOfflineReady() {
@@ -54,6 +36,12 @@ export function SettingsPage() {
     void readStorage().then(setStorage)
   }, [])
 
+  const { hash } = useLocation()
+  const loaded = current !== undefined
+  useEffect(() => {
+    if (loaded && hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [loaded, hash])
+
   async function protect() {
     setRefused(!(await protectStorage()))
     setStorage(await readStorage())
@@ -71,7 +59,7 @@ export function SettingsPage() {
           : t.protectionOff
 
   return (
-    <>
+    <div className="max-w-4xl">
       <h1 className="font-serif text-3xl md:text-4xl">{t.title}</h1>
 
       <Group title={t.display}>
@@ -86,6 +74,8 @@ export function SettingsPage() {
           />
         </Row>
       </Group>
+
+      <BackupGroup />
 
       <Group title={t.device}>
         {storage && (
@@ -106,6 +96,6 @@ export function SettingsPage() {
       <Group title={t.about}>
         <Row title={t.version} detail={__APP_VERSION__} />
       </Group>
-    </>
+    </div>
   )
 }

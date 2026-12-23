@@ -8,15 +8,19 @@ const titles = [
 ]
 const order = '0123456789ABCDE'
 
-/** Ids are fixed so that two devices that start separately do not end up with two copies after syncing. */
-export function initialDisciplines(now: number): Topic[] {
+/**
+ * Ids are fixed so that two devices that start separately do not end up with two copies after syncing.
+ * Dates are 0 so that any edit the person made, on any device or in any backup, counts as newer.
+ */
+export function initialDisciplines(): Topic[] {
   return titles.map((title, i) => ({
     id: `00000000-0000-7000-8000-${String(i + 1).padStart(12, '0')}`,
     parentId: null,
     title,
     sortKey: `a${order[i]}`,
-    createdAt: now,
-    updatedAt: now,
+    favorite: false,
+    createdAt: 0,
+    updatedAt: 0,
     deletedAt: null,
     rev: 0,
   }))
