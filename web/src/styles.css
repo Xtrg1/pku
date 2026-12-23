@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/commissioner/wght.css';
+@import '@fontsource-variable/literata/opsz.css';
+
+/* Violet marks what is selected or primary. Blue marks links and relationships. Nothing else gets either. */
+@theme {
+  --color-ink: #0e0f12;
+  --color-graphite: #17191d;
+  --color-raised: #22252b;
+  --color-line: #31353d;
+  --color-control: #7b818d;
+  --color-text: #e6e7ea;
+  --color-muted: #a3a9b4;
+  --color-violet: #9785f2;
+  --color-violet-deep: #6a55d6;
+  --color-blue: #74abf7;
+  --color-danger: #f0857d;
+  --font-sans: 'Commissioner Variable', system-ui, sans-serif;
+  --font-serif: 'Literata Variable', Georgia, serif;
+}
+
+@layer base {
+  html { font-size: 16px; background: var(--color-ink); color: var(--color-text); }
+  html[data-text-size='small'] { font-size: 15px; }
+  html[data-text-size='large'] { font-size: 18px; }
+  body { font-family: var(--font-sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-violet); outline-offset: 2px; }
+}
+
+@layer base {
+  html[data-reduce-motion='true'] * { transition: none !important; animation: none !important; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+}
